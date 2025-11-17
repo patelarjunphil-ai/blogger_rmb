@@ -4058,6 +4058,16 @@ div.widget.BlogArchive .post-count {
       </b:widget>
     </b:section>
   </header>
+      <!-- Search Form -->
+      <b:if cond='data:blog.pageType != &quot;item&quot; and data:blog.pageType != &quot;static_page&quot;'>
+      <div id='search-wrapper'>
+        <form action='/search' class='search-form' method='get'>
+          <input autocomplete='off' id='search-input' name='q' placeholder='Search for products...' type='text'/>
+          <button type='submit'>Search</button>
+        </form>
+        <div id='search-suggestions'/>
+      </div>
+      </b:if>
   <!-- Navigation -->
   <nav id='nav-wrapper'>
     <div class='container'>
@@ -12681,16 +12691,6 @@ document.addEventListener("DOMContentLoaded", initYouTubeVideos);
                 </b:if>
               </aside>   <!-- close sidebar-container -->
             </div>  <!-- close centered-bottom -->
-      <!-- Search Form -->
-      <b:if cond='data:blog.pageType != &quot;item&quot; and data:blog.pageType != &quot;static_page&quot;'>
-      <div id='search-wrapper'>
-        <form action='/search' class='search-form' method='get'>
-          <input autocomplete='off' id='search-input' name='q' placeholder='Search for products...' type='text'/>
-          <button type='submit'>Search</button>
-        </form>
-        <div id='search-suggestions'/>
-      </div>
-      </b:if>
           </div>  <!-- close centered -->
         </div>  <!-- close page_body -->
       </b:with>
