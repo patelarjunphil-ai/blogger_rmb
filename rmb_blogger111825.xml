@@ -181,6 +181,179 @@
   <Variable name="sidebar.width" description="Sidebar width" type="length" min="100px" max="1000px" default="280px"  value="280px"/>
   <Variable name="posts.width.stream" description="Post width (stream)" type="length" min="100px" max="1000px" default="385px"  value="385px"/>
 </Group>
+    /* General Styles */
+    body {
+       font-family: 'Poppins', sans-serif;
+       font-size: 16px;
+       line-height: 1.7;
+       color: #444;
+       background-color: #f9f9f9;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* CSS for Header and Navigation */
+    #header-wrapper {
+       background-color: #ffffff;
+       padding: 15px 0;
+       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+       border-bottom: 1px solid #e0e0e0;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo h1 {
+      color: #000000; /* Black */
+      margin: 0;
+      font-size: 24px;
+    }
+    #clock {
+      font-size: 16px;
+      font-weight: 500;
+    }
+    #nav-wrapper {
+      background-color: #0033a0; /* Blue */
+    }
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .main-nav li a {
+      color: #ffffff;
+      padding: 15px 25px;
+      display: block;
+      text-decoration: none;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.3s ease;
+    }
+    .main-nav li a:hover {
+      background-color: #d11313; /* Red */
+    }
+    .main-nav li.active a {
+      background-color: #d11313; /* Red */
+    }
+    .nav-toggle {
+      display: none;
+      cursor: pointer;
+      padding: 15px;
+      background-color: #0033a0; /* Blue */
+      color: #ffffff; /* White */
+      position: relative;
+    }
+    .nav-toggle::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid #fff;
+      position: absolute;
+      top: 22px;
+      right: 15px;
+    }
+    @media screen and (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .logo h1 {
+        font-size: 20px;
+      }
+      #clock {
+        font-size: 14px;
+      }
+      .main-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+      .main-nav.active {
+        display: flex;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+    /* Search Form */
+    #search-wrapper {
+      padding: 20px 0;
+      position: relative;
+    }
+    #search-suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 1000;
+    }
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #eee;
+    }
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+    .suggestion-item:hover {
+      background-color: #f5f5f5;
+    }
+    .suggestion-thumb {
+      width: 50px;
+      height: 50px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+    .suggestion-title {
+      font-weight: 500;
+    }
+    .search-form {
+      display: flex;
+      gap: 10px;
+    }
+    .search-form input, .search-form select {
+      flex-grow: 1;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .search-form input:focus, .search-form select:focus {
+      outline: none;
+      border-color: #0033a0; /* Blue */
+      box-shadow: 0 0 0 3px rgba(0, 51, 160, 0.1);
+    }
+    .search-form button {
+      padding: 12px 25px;
+      border: none;
+      background-color: #d11313; /* Red */
+      color: #ffffff;
+      cursor: pointer;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    .search-form button:hover {
+      background-color: #a80f0f; /* Darker Red */
+    }
 */
 /*!************************************************
  * Blogger Template Style
@@ -3875,51 +4048,29 @@ div.widget.BlogArchive .post-count {
                 <div class='blog-name'>
                   <b:section id='header' name='Header' showaddelement='false'>
                     <b:widget id='Header1' locked='true' title='Rai&apos;s Mini Boutique (Header)' type='Header' version='2' visible='true'>
-                      <b:widget-settings>
-                        <b:widget-setting name='displayUrl'/>
-                        <b:widget-setting name='displayHeight'>0</b:widget-setting>
-                        <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
-                        <b:widget-setting name='useImage'>false</b:widget-setting>
-                        <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
-                        <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
-                        <b:widget-setting name='displayWidth'>0</b:widget-setting>
-                      </b:widget-settings>
-                      <b:includable id='main' var='this'>
-    <div class='header-widget'>
-     <div class='logo'><img alt='Rai&apos;s Mini Boutique' src='https://blogger.googleusercontent.com/img/a/AVvXsEjhQe0NDGMRmJCukov8Rtvh9KN2eYWuiK1t57CQGVlFETWIEoVlv67ZXnUH0m-OJOxsOedpaiOhDTaIgDMQgjoAkfL9RmjySZk1JbkMr8inT3gtvk6x-y9PANKx-cPqene4AvspX3TXtQUR_4tzeWxZ3X-jAqJmU04g_yuvhtLckER6EdzoopRITgdUZvGm=s1600' style='max-height:75px; width: auto;'/></div>
-      <b:include cond='data:imagePlacement in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='image'/>
-      <b:include cond='data:imagePlacement not in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='title'/>
-      <b:include cond='data:imagePlacement != &quot;REPLACE&quot;' name='description'/>
-    </div>
-    <b:include cond='data:imagePlacement == &quot;BEHIND&quot;' name='behindImageStyle'/>
-  </b:includable>
-                      <b:includable id='behindImageStyle'>
-    <b:if cond='data:sourceUrl'>
-      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
-      <style type='text/css'>
-        .header-widget {
-          background-position: <data:blog.locale.languageAlignment/>;
-          background-repeat: no-repeat;
-          background-size: cover;
-        }
-      </style>
-    </b:if>
-  </b:includable>
-                      <b:includable id='description'>
-          <!-- Don't show description on the item page -->
-          <b:include cond='not data:view.isSingleItem' name='super.description'/>
-        </b:includable>
-                      <b:includable id='image'>
-          <b:include name='super.image'/>
-          <!-- If we are replacing the title, force it to render anyway, and it'll be hidden in CSS. -->
-          <b:include cond='data:this.imagePlacement == &quot;REPLACE&quot;' name='title'/>
-        </b:includable>
-                      <b:includable id='title'>
-          <div>
-            <b:class cond='data:this.imagePlacement == &quot;REPLACE&quot;' name='replaced'/>
-            <b:include name='super.title'/>
-          </div>
-        </b:includable>
+                      <b:includable id='main'>
+                        <header id='header-wrapper'>
+                          <div class='container'>
+                            <div class='header-content'>
+                              <div class='logo'>
+                                <a expr:href='data:blog.homepageUrl'><h1 itemprop='name'><data:blog.title/></h1></a>
+                                <p><data:description/></p>
+                              </div>
+                              <div id='clock'/>
+                            </div>
+                          </div>
+                        </header>
+                        <nav id='nav-wrapper'>
+                          <div class='container'>
+                            <div class='nav-toggle'>Menu </div>
+                            <ul class='main-nav'>
+                              <li><a expr:href='data:blog.homepageUrl'>Home</a></li>
+                              <li><a href='/p/about-us.html'>About Us</a></li>
+                              <li><a href='/p/contact-us.html'>Contact Us</a></li>
+                            </ul>
+                          </div>
+                        </nav>
+                      </b:includable>
                     </b:widget>
                   </b:section>
                 </div>
@@ -4094,31 +4245,6 @@ div.widget.BlogArchive .post-count {
   //]]>
   </script>
 </b:includable>
-                        <b:includable id='content'>
-  <div class='widget-content' role='search'>
-    <b:include name='searchForm'/>
-  </div>
-</b:includable>
-                        <b:includable id='searchForm'>
-  <form expr:action='data:blog.searchUrl'>
-    <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
-    <b:include name='urlParamsAsFormInput'/>
-    <div class='search-input'>
-      <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q'/>
-    </div>
-    <b:include name='searchSubmit'/>
-  </form>
-</b:includable>
-                        <b:includable id='searchSubmit'>
-          <b:if cond='data:widget.sectionId == &quot;search_top&quot;'>
-            <label class='search-submit-container'>
-              <input type='submit'/>
-              <b:include data='{ iconClass: &quot;touch-icon search-icon&quot; }' name='searchIcon'/>
-            </label>
-          <b:else/>
-            <b:include name='super.searchSubmit'/>
-          </b:if>
-        </b:includable>
                       </b:widget>
                     </b:section>
                   </div>
@@ -4127,57 +4253,7 @@ div.widget.BlogArchive .post-count {
                 <b:if cond='data:view.isLayoutMode or not data:view.isSingleItem'>
                   <nav class='top-nav' role='navigation'>
                     <b:section id='page_list_top' name='Page List (Top)' showaddelement='false'>
-                      <b:widget id='PageList1' locked='true' title='Pages' type='PageList' visible='true'>
-                        <b:widget-settings>
-                          <b:widget-setting name='pageListJson'><![CDATA[{"8250988214575581882":{"href":"https://raiminiboutique.blogspot.com/p/about-us.html","position":0,"title":"About Us"},"6555829077348587047":{"href":"https://raiminiboutique.blogspot.com/p/contact-us.html","position":1,"title":"Contact Us"}}]]></b:widget-setting>
-                          <b:widget-setting name='homeTitle'>Home</b:widget-setting>
-                        </b:widget-settings>
-                        <b:includable id='main'>
-  <b:include name='widget-title'/>
-  <b:include name='content'/>
-</b:includable>
-                        <b:includable id='content'>
-          <div class='widget-content'>
-            <b:include cond='data:widget.sectionId == &quot;page_list_top&quot;' name='overflowablePageList'/>
-            <b:include cond='data:widget.sectionId != &quot;page_list_top&quot;' name='pageList'/>
-          </div>
-        </b:includable>
-                        <b:includable id='overflowButton'>
-  <b:include name='verticalMoreIcon'/>
-</b:includable>
-                        <b:includable id='overflowablePageList'>
-  <div class='overflowable-container'>
-    <div class='overflowable-contents'>
-      <div class='container'>
-        <b:with value='true' var='overflow'>
-        <b:with value='&quot;tabs&quot;' var='pageListClass'>
-          <b:include name='pageList'/>
-        </b:with>
-        </b:with>
-      </div>
-    </div>
-    <div class='overflow-button hidden'>
-      <b:include name='overflowButton'/>
-    </div>
-  </div>
-</b:includable>
-                        <b:includable id='pageLink'>
-  <li>
-    <b:class cond='data:overflow' name='overflowable-item'/>
-    <b:class cond='data:link.isCurrentPage' name='selected'/>
 
-    <a expr:href='data:link.href'><data:link.title/></a>
-  </li>
-</b:includable>
-                        <b:includable id='pageList'>
-  <ul>
-    <b:class cond='data:pageListClass' expr:name='data:pageListClass'/>
-    <b:loop values='data:links' var='link'>
-      <b:include name='pageLink'/>
-    </b:loop>
-  </ul>
-</b:includable>
-                      </b:widget>
                       <b:widget id='Label1' locked='false' title='Categories' type='Label' version='2' visible='true'>
                         <b:widget-settings>
                           <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
@@ -4194,19 +4270,7 @@ div.widget.BlogArchive .post-count {
     </select>
   </div>
 </b:includable>
-                        <b:includable id='cloud'>
-          <b:include data='{                               buttonClass: &quot;flat-button&quot;,                               items: data:this.labels,                               itemSet: &quot;labels&quot;,                               itemsMarkup: &quot;super.cloud&quot;                             }' name='extendableItems'/>
-        </b:includable>
-                        <b:includable id='content'>
-  <div class='widget-content'>
-    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
-    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
-    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
-  </div>
-</b:includable>
-                        <b:includable id='list'>
-          <b:include data='{                               buttonClass: &quot;flat-button&quot;,                               items: data:this.labels,                               itemSet: &quot;labels&quot;,                               itemsMarkup: &quot;super.list&quot;                             }' name='extendableItems'/>
-        </b:includable>
+
                       </b:widget>
                       <b:widget id='BlogArchive1' locked='false' title='Posts by Date' type='BlogArchive' visible='true'>
                         <b:widget-settings>
@@ -4230,49 +4294,7 @@ div.widget.BlogArchive .post-count {
             </b:with>
           </details>
         </b:includable>
-                        <b:includable id='content'>
-  <div class='widget-content'>
-    <div id='ArchiveList'>
-      <div expr:id='data:widget.instanceId + &quot;_ArchiveList&quot;'>
-        <b:include cond='data:this.style == &quot;HIERARCHY&quot;' name='hierarchy'/>
-        <b:include cond='data:this.style in {&quot;FLAT&quot;, &quot;MENU&quot;}' name='flat'/>
-      </div>
-    </div>
-  </div>
-</b:includable>
-                        <b:includable id='flat'>
-          <b:include data='{                               buttonClass: &quot;flat-button&quot;,                               items: data:this.data,                               itemSet: &quot;data&quot;,                               itemsMarkup: &quot;super.flat&quot;                             }' name='extendableItems'/>
-        </b:includable>
-                        <b:includable id='hierarchy'>
-          <b:include data='{                               buttonClass: &quot;flat-button&quot;,                               limit: 1,                               items: data:this.data,                               itemSet: &quot;data&quot;,                               itemsMarkup: &quot;super.hierarchy&quot;                             }' name='extendableItems'/>
-        </b:includable>
-                        <b:includable id='interval' var='intervals'>
-  <ul class='hierarchy'>
-    <b:loop values='data:intervals' var='interval'>
-      <li class='archivedate'>
-        <div class='hierarchy-title'>
-          <a class='post-count-link' expr:href='data:interval.url'>
-            <data:interval.name/>
-            <span class='post-count'><data:interval.post-count/></span>
-          </a>
-        </div>
-        <div class='hierarchy-content'>
-          <b:include cond='data:interval.data' data='interval.data' name='interval'/>
-          <b:include cond='data:interval.posts' data='interval.posts' name='posts'/>
-        </div>
-      </li>
-    </b:loop>
-  </ul>
-</b:includable>
-                        <b:includable id='posts' var='posts'>
-  <ul class='posts hierarchy'>
-    <b:loop values='data:posts' var='post'>
-      <li>
-        <a expr:href='data:post.url'><data:post.title/></a>
-      </li>
-    </b:loop>
-  </ul>
-</b:includable>
+
                       </b:widget>
                     </b:section>
                   </nav>
@@ -12963,36 +12985,177 @@ document.addEventListener("DOMContentLoaded", initYouTubeVideos);
   
     
     
+  <script type='text/javascript'>
+    // <![CDATA[
+    document.querySelector('.nav-toggle').addEventListener('click', function() {
+      document.querySelector('.main-nav').classList.toggle('active');
+    });
 
+    function updateClock() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('clock').textContent = now.toLocaleDateString('en-US', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
 
-    <!-- Messenger Chat Plugin Code -->
-    <div id='fb-root'/>
-    <div class='fb-customerchat' id='fb-customer-chat'/>
+    const searchForm = document.querySelector('.search-form');
+    searchForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const searchTerm = this.q.value;
+      let searchUrl = '/search?q=' + encodeURIComponent(searchTerm);
+      window.location.href = searchUrl;
+    });
 
-    <script>
-      var chatbox = document.getElementById(&#39;fb-customer-chat&#39;);
-      // IMPORTANT: Replace PAGE_ID with your Facebook Page ID.
-      // You can find your Page ID in your Facebook Page&#39;s &quot;About&quot; section.
-      chatbox.setAttribute(&quot;page_id&quot;, &quot;100085169617947&quot;);
-      chatbox.setAttribute(&quot;attribution&quot;, &quot;biz_inbox&quot;);
-    </script>
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
+        const action = 'YOUR_FORMSPREE_ENDPOINT'; // User needs to replace this
+        const status = document.getElementById('contact-form-status');
 
-    <script>
-      window.fbAsyncInit = function() {
-        FB.init({
-          xfbml            : true,
-          version          : &#39;v12.0&#39;
+        fetch(action, {
+          method: 'POST',
+          body: data,
+          headers: {
+            'Accept': 'application/json'
+          }
+        }).then(response => {
+          if (response.ok) {
+            status.innerHTML = "Thanks for your submission!";
+            form.reset();
+          } else {
+            response.json().then(data => {
+              if (Object.hasOwn(data, 'errors')) {
+                status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+              } else {
+                status.innerHTML = "Oops! There was a problem submitting your form";
+              }
+            })
+          }
+        }).catch(error => {
+          status.innerHTML = "Oops! There was a problem submitting your form";
         });
-      };
+      });
+    }
 
-      (function(d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0];
-        if (d.getElementById(id)) return;
-        js = d.createElement(s); js.id = id;
-        js.src = &#39;https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js&#39;;
-        fjs.parentNode.insertBefore(js, fjs);
-      }(document, &#39;script&#39;, &#39;facebook-jssdk&#39;));
-    </script>
+    function showRelatedPosts(json) {
+      var container = document.getElementById('related-products-grid');
+      var relatedPosts = [];
+      var posts = json.feed.entry || [];
+      for (var i = 0; i < posts.length; i++) {
+        var post = posts[i];
+        if (post.link.find(l => l.rel == 'alternate').href != postUrl) {
+           relatedPosts.push(post);
+        }
+      }
+
+      if (relatedPosts.length > 0) {
+        document.getElementById('related-products-container').style.display = 'block';
+        for (var i = 0; i < relatedPosts.length; i++) {
+           var post = relatedPosts[i];
+           var postTitle = post.title.$t;
+           var postUrl = post.link.find(l => l.rel == 'alternate').href;
+           var postImage = post.media$thumbnail ? post.media$thumbnail.url.replace('/s72-c/', '/s400/') : 'https://via.placeholder.com/250x250';
+
+           var item = document.createElement('div');
+           item.className = 'product-item';
+           item.innerHTML = '<a href="' + postUrl + '">' +
+                            '<img src="' + postImage + '"/>' +
+                            '<h3>' + postTitle + '</h3>' +
+                            '</a>';
+           container.appendChild(item);
+        }
+      } else {
+         document.getElementById('related-products-container').style.display = 'none';
+      }
+    }
+
+    if (document.getElementById('related-products-container')) {
+      var category = postLabels[0];
+      if(category) {
+        var script = document.createElement('script');
+        script.src = '/feeds/posts/default/-/' + category + '?alt=json-in-script&callback=showRelatedPosts&max-results=4';
+        document.body.appendChild(script);
+      }
+    }
+
+    /* Hide first image in post body on item pages */
+    if (document.querySelector('.product-details-container')) {
+        const firstImageInBody = document.querySelector('.product-full-description img');
+        if (firstImageInBody) {
+            firstImageInBody.style.display = 'none';
+        }
+    }
+
+    /* Search Auto-Suggest Logic */
+    let allPostsCache = [];
+    function processAllPostsForSearch(json) {
+      allPostsCache = json.feed.entry || [];
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const suggestionsContainer = document.getElementById('search-suggestions');
+
+    searchInput.addEventListener('keyup', function() {
+      const query = this.value.toLowerCase();
+      if (query.length < 3) {
+        suggestionsContainer.style.display = 'none';
+        return;
+      }
+
+      const filtered = allPostsCache.filter(post => post.title.$t.toLowerCase().includes(query));
+
+      suggestionsContainer.innerHTML = '';
+      if (filtered.length > 0) {
+        filtered.slice(0, 5).forEach(post => {
+          const title = post.title.$t;
+          const url = post.link.find(link => link.rel === 'alternate').href;
+          const thumb = post.media$thumbnail ? post.media$thumbnail.url.replace('/s72-c/', '/s100-c/') : 'https://via.placeholder.com/50x50';
+
+          const item = `<a class="suggestion-item" href="${url}">
+                          <img class="suggestion-thumb" src="${thumb}"/>
+                          <span class="suggestion-title">${title}</span>
+                        </a>`;
+          suggestionsContainer.innerHTML += item;
+        });
+        suggestionsContainer.style.display = 'block';
+      } else {
+        suggestionsContainer.style.display = 'none';
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!document.getElementById('search-wrapper').contains(e.target)) {
+        suggestionsContainer.style.display = 'none';
+      }
+    });
+    // ]]>
+  </script>
+  <script src='/feeds/posts/default?alt=json-in-script&amp;callback=processAllPostsForSearch&amp;max-results=9999'/>
+
+  <!-- Facebook Messenger Chat Plugin -->
+  <div id='fb-root'/>
+  <script>
+    window.fbAsyncInit = function() {
+      FB.init({
+        xfbml            : true,
+        version          : &#39;v12.0&#39;
+      });
+    };
+
+    (function(d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = &#39;https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js&#39;;
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, &#39;script&#39;, &#39;facebook-jssdk&#39;));
+  </script>
+  <div attribution='setup_tool' class='fb-customerchat' page_id='YOUR_FACEBOOK_PAGE_ID'>
+  </div>
     
   </body>
 </html>
